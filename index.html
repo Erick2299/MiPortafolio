@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
+  <title>Erick Leandro Pérez Lucero | Desarrollador back-end junior</title>
+  <meta name="description" content="Portafolio de Erick Leandro Pérez Lucero, estudiante de DAM y desarrollador back-end junior. Java, Spring Boot, SQL y desarrollo móvil.">
+  <meta name="author" content="Erick Leandro Pérez Lucero">
+  <!-- PERSONALIZAR: cambia la URL si tu repositorio no se llama Erick2299.github.io -->
+  <link rel="canonical" href="https://erick2299.github.io/">
+
+  <!-- Open Graph y Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Erick Leandro Pérez Lucero | Desarrollador back-end junior">
+  <meta property="og:description" content="Estudiante de DAM y desarrollador back-end junior. Java, Spring Boot, SQL y desarrollo móvil.">
+  <meta property="og:url" content="https://erick2299.github.io/">
+  <meta property="og:image" content="https://erick2299.github.io/og-image.png">
+  <meta property="og:image:alt" content="Erick Leandro Pérez Lucero, desarrollador back-end junior">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Color de la barra del navegador (script.js lo ajusta al tema activo) -->
+  <meta name="theme-color" content="#F4F5F7">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Favicon en SVG incrustado: no requiere un archivo extra -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232447E8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+
+  <!-- Tipografías: Newsreader (títulos) e Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;500&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Aplica el tema guardado antes del primer pintado para evitar parpadeos
+       y marca que hay JavaScript (las animaciones de aparición dependen de ello). -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Datos estructurados para buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Erick Leandro Pérez Lucero",
+    "jobTitle": "Desarrollador back-end junior",
+    "url": "https://erick2299.github.io/",
+    "email": "mailto:erickleandroperezlucero@gmail.com",
+    "sameAs": [
+      "https://github.com/Erick2299",
+      "https://www.linkedin.com/in/erickperezlucero/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#inicio">Erick Leandro</a>
+
+      <nav class="nav" aria-label="Principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button">Modo oscuro</button>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap hero__inner">
+        <h1 class="hero__title" id="hero-title">
+          <span class="visually-hidden">Erick Leandro Pérez Lucero</span>
+          <span class="hero__line" aria-hidden="true"><span>Erick</span></span>
+          <span class="hero__line hero__line--second" aria-hidden="true"><span>Leandro</span></span>
+        </h1>
+
+        <div class="hero__foot">
+          <p class="hero__lead">
+            Estudiante de DAM y desarrollador back-end junior. Construyo APIs y
+            aplicaciones con Java y Spring Boot para equipos que valoran el
+            código claro y mantenible.
+          </p>
+          <p class="hero__actions">
+            <a class="button" href="mailto:erickleandroperezlucero@gmail.com?subject=Hola%20Erick">Escríbeme</a>
+            <a class="link" href="#proyectos">Ver proyectos</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="wrap section__grid">
+        <div class="section__head">
+          <h2 class="section__title" id="proyectos-title">Proyectos</h2>
+        </div>
+
+        <div class="section__body">
+          <!-- Para añadir un proyecto: duplica un <li class="project"> completo. -->
+          <ul class="projects">
+
+            <li class="project" data-reveal>
+              <h3 class="project__name">Travel Dashboard</h3>
+              <div class="project__info">
+                <p class="project__desc">
+                  Panel de viaje que muestra el tiempo y convierte euros a la
+                  moneda local de cinco ciudades, con datos en tiempo real de
+                  dos APIs.
+                </p>
+                <p class="project__tech">
+                  <span class="visually-hidden">Tecnologías: </span>JavaScript, Fetch API, async/await, HTML, CSS
+                </p>
+                <p class="project__links">
+                  <a class="link" href="https://github.com/Erick2299/TravelDashBoard" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Travel Dashboard en GitHub (se abre en una pestaña nueva)">Repositorio</a>
+                  <a class="link" href="https://travel-dash-board.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Demo de Travel Dashboard (se abre en una pestaña nueva)">Demo</a>
+                </p>
+              </div>
+            </li>
+
+            <li class="project" data-reveal>
+              <h3 class="project__name">Resume</h3>
+              <div class="project__info">
+                <p class="project__desc">
+                  Currículum web responsive hecho desde cero, con animaciones
+                  CSS y formulario de contacto.
+                </p>
+                <p class="project__tech">
+                  <span class="visually-hidden">Tecnologías: </span>HTML, CSS, Flexbox, CSS Grid
+                </p>
+                <p class="project__links">
+                  <a class="link" href="https://github.com/Erick2299/Resume" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Resume en GitHub (se abre en una pestaña nueva)">Repositorio</a>
+                  <a class="link" href="https://resume-omega-bay-31.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Demo de Resume (se abre en una pestaña nueva)">Demo</a>
+                </p>
+              </div>
+            </li>
+
+          </ul>
+
+          <p class="projects__more" data-reveal>
+            Hay más en camino. Mientras tanto, todo mi código está en
+            <a class="link" href="https://github.com/Erick2299?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi" aria-labelledby="sobre-title">
+      <div class="wrap section__grid">
+        <div class="section__head">
+          <h2 class="section__title" id="sobre-title">Sobre mí</h2>
+        </div>
+
+        <div class="section__body">
+          <p class="about__text" data-reveal>
+            Estudio el ciclo de Desarrollo de Aplicaciones Multiplataforma y me
+            estoy especializando en back-end: bases de datos, lógica en Java y
+            APIs con Spring Boot. Me gusta entender cada capa de una aplicación,
+            desde la consulta SQL hasta la pantalla. Mi proyecto final, Versus,
+            es una plataforma de torneos con web y app móvil que construyo en
+            equipo.
+          </p>
+
+          <dl class="stack" data-reveal>
+            <div class="stack__row">
+              <dt>Back-end</dt>
+              <dd>Java, Spring Boot, PHP, Python, C#</dd>
+            </div>
+            <div class="stack__row">
+              <dt>Datos</dt>
+              <dd>SQL</dd>
+            </div>
+            <div class="stack__row">
+              <dt>Móvil</dt>
+              <dd>Kotlin, Jetpack Compose, Swift</dd>
+            </div>
+            <div class="stack__row">
+              <dt>Web</dt>
+              <dd>HTML, CSS, JavaScript</dd>
+            </div>
+            <div class="stack__row">
+              <dt>Herramientas</dt>
+              <dd>Bash, Git</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section" id="contacto" aria-labelledby="contacto-title">
+      <div class="wrap section__grid">
+        <div class="section__head">
+          <h2 class="section__title" id="contacto-title">Contacto</h2>
+        </div>
+
+        <div class="section__body">
+          <p class="contact__lead" data-reveal>
+            ¿Tienes una oportunidad, un proyecto o una pregunta? Escríbeme.
+          </p>
+          <p data-reveal>
+            <a class="contact__mail" href="mailto:erickleandroperezlucero@gmail.com">erickleandroperezlucero@gmail.com</a>
+          </p>
+          <ul class="contact__links" data-reveal>
+            <li><a class="link" href="https://github.com/Erick2299" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a class="link" href="https://www.linkedin.com/in/erickperezlucero/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© <span id="year">2026</span> Erick Leandro Pérez Lucero</p>
+      <p>Hecho a mano con HTML, CSS y JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
