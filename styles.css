@@ -1,27 +1,35 @@
 /* ==========================================================================
-   Portafolio de Erick Leandro Pérez Lucero — Edición Futurista Verde & Negro
+   Portafolio de Erick Leandro Pérez Lucero — Edición Futurista Verde Oscuro, Negro & Dorado (#FBBC04)
    ========================================================================== */
 
 /* 1. TOKENS -------------------------------------------------------------- */
 :root {
   color-scheme: dark;
 
-  --bg: #030705;
-  --bg-elevated: #07130D;
-  --forest: #0C2B1D;
-  --forest-mid: #134630;
-  --text: #E6FFF2;
-  --accent: #00FF88;
-  --accent-secondary: #10B981;
-  --cyan-glow: #00E5A0;
-  --ok: #00FF88;
+  /* Fondo negro profundo y verde bosque oscuro (sin tonos fluorescentes) */
+  --bg: #040806;
+  --bg-elevated: #08120E;
+  --forest: #0C2318;
+  --forest-mid: #143A28;
+  --text: #E4EFE9;
 
-  --muted: #88B39D;
-  --line: rgba(0, 255, 136, 0.22);
-  --line-strong: rgba(0, 255, 136, 0.48);
-  --panel: rgba(8, 26, 18, 0.72);
-  --glow: 0 0 24px rgba(0, 255, 136, 0.22);
-  --glow-strong: 0 0 32px rgba(0, 255, 136, 0.48);
+  /* Verde esmeralda oscuro/sobrio en lugar de neón fluorescente */
+  --accent: #228B5B;
+  --accent-bright: #2EA36D;
+  --accent-secondary: #155E3D;
+  --ok: #228B5B;
+
+  /* Amarillo cálido (#FBBC04 / rgb(251, 188, 4)) para bordes y detalles pequeños */
+  --gold: #FBBC04;
+  --gold-soft: rgba(251, 188, 4, 0.34);
+  --gold-subtle: rgba(251, 188, 4, 0.14);
+
+  --muted: #8AA396;
+  --line: rgba(34, 139, 91, 0.28);
+  --line-strong: rgba(251, 188, 4, 0.42);
+  --panel: rgba(9, 24, 17, 0.78);
+  --glow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --glow-gold: 0 0 18px rgba(251, 188, 4, 0.22);
 
   --font-display: "Michroma", "Segoe UI", system-ui, sans-serif;
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -42,22 +50,21 @@
   --t: 280ms;
 }
 
-/* Variante Esmeralda Intenso */
+/* Variante Verde Bosque Intenso al alternar el botón superior */
 :root[data-theme="light"] {
   color-scheme: dark;
-  --bg: #061A11;
-  --bg-elevated: #0B2B1D;
-  --forest: #11422C;
-  --forest-mid: #195E3F;
-  --text: #F0FFF7;
-  --accent: #34FF9E;
-  --accent-secondary: #10B981;
-  --cyan-glow: #5EEAD4;
-  --ok: #34FF9E;
-  --muted: #A3D4BC;
-  --line: rgba(52, 255, 158, 0.28);
-  --line-strong: rgba(52, 255, 158, 0.58);
-  --panel: rgba(11, 43, 29, 0.8);
+  --bg: #071710;
+  --bg-elevated: #0C261B;
+  --forest: #123827;
+  --forest-mid: #1B4E37;
+  --text: #ECF5F0;
+  --accent: #2A9D68;
+  --accent-bright: #36B379;
+  --accent-secondary: #196B45;
+  --muted: #9CB8A9;
+  --line: rgba(42, 157, 104, 0.32);
+  --line-strong: rgba(251, 188, 4, 0.5);
+  --panel: rgba(12, 38, 27, 0.82);
 }
 
 /* 2. BASE ---------------------------------------------------------------- */
@@ -114,17 +121,17 @@ main:focus {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: #020504;
+  background: var(--gold);
+  color: #040806;
 }
 
-/* 3. FONDO FUTURISTA (REJILLA Y RESPLANDORES) ---------------------------- */
+/* 3. FONDO FUTURISTA (REJILLA Y RESPLANDORES SOBRIOS) -------------------- */
 .cyber-bg {
   position: fixed;
   inset: 0;
@@ -137,8 +144,8 @@ main:focus {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(0, 255, 136, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(34, 139, 91, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 139, 91, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 85%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 85%);
@@ -147,8 +154,8 @@ main:focus {
 .cyber-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.45;
+  filter: blur(120px);
+  opacity: 0.4;
 }
 
 .cyber-glow--1 {
@@ -156,7 +163,7 @@ main:focus {
   height: 36rem;
   top: -10rem;
   right: -8rem;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+  background: radial-gradient(circle, rgba(20, 83, 56, 0.45), transparent 70%);
 }
 
 .cyber-glow--2 {
@@ -164,7 +171,7 @@ main:focus {
   height: 32rem;
   bottom: -8rem;
   left: -8rem;
-  background: radial-gradient(circle, rgba(0, 255, 136, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgba(251, 188, 4, 0.08), transparent 70%);
 }
 
 /* 4. UTILIDADES ---------------------------------------------------------- */
@@ -193,8 +200,8 @@ main:focus {
   top: 0.75rem;
   z-index: 30;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: #020504;
+  background: var(--gold);
+  color: #040806;
   font-weight: 600;
   text-decoration: none;
   border-radius: 6px;
@@ -209,21 +216,20 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--gold);
   padding-bottom: 0.1em;
   font-weight: 500;
-  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), text-shadow var(--t) var(--ease);
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
 .link:hover {
-  color: #FFFFFF;
-  border-bottom-color: var(--accent);
-  text-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+  color: var(--gold);
+  border-bottom-color: var(--gold);
 }
 
-/* Botones futuristas */
+/* Botones principales en verde oscuro con borde amarillo #FBBC04 */
 .button {
   display: inline-flex;
   align-items: center;
@@ -232,23 +238,24 @@ main:focus {
   min-height: 2.9rem;
   padding: 0.7rem 1.45rem;
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
-  color: #020805;
+  color: #F2FAF6;
   font-family: var(--font-display);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--gold);
   border-radius: 6px;
   box-shadow: var(--glow);
   cursor: pointer;
-  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), filter var(--t) var(--ease);
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), background var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
 .button:hover {
-  filter: brightness(1.08);
-  box-shadow: var(--glow-strong);
+  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 100%);
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
   transform: translateY(-1px);
 }
 
@@ -257,21 +264,21 @@ main:focus {
 }
 
 .button--ghost {
-  background: rgba(12, 43, 29, 0.45);
-  color: var(--accent);
-  border: 1px solid var(--line-strong);
+  background: rgba(12, 35, 24, 0.55);
+  color: var(--text);
+  border: 1px solid var(--gold-soft);
   box-shadow: none;
   backdrop-filter: blur(8px);
 }
 
 .button--ghost:hover {
-  background: rgba(0, 255, 136, 0.14);
-  border-color: var(--accent);
-  color: #FFFFFF;
-  box-shadow: var(--glow);
+  background: rgba(251, 188, 4, 0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: var(--glow-gold);
 }
 
-/* Etiquetas / Chips */
+/* Etiquetas / Chips con borde sutil y detalles */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -279,14 +286,21 @@ main:focus {
   padding: 0.22rem 0.68rem;
   font-family: var(--font-code);
   font-size: 0.75rem;
-  color: var(--accent);
-  background: rgba(0, 255, 136, 0.08);
-  border: 1px solid rgba(0, 255, 136, 0.26);
+  color: var(--text);
+  background: rgba(20, 58, 40, 0.45);
+  border: 1px solid var(--gold-soft);
   border-radius: 999px;
+  transition: border-color var(--t) var(--ease), background var(--t) var(--ease);
 }
 
 .chip i {
   font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.chip:hover {
+  border-color: var(--gold);
+  background: rgba(251, 188, 4, 0.08);
 }
 
 /* 5. CABECERA ------------------------------------------------------------ */
@@ -294,10 +308,10 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(3, 9, 6, 0.82);
+  background: rgba(4, 10, 7, 0.85);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--gold-soft);
 }
 
 .site-header__inner {
@@ -319,12 +333,13 @@ main:focus {
   letter-spacing: 0.03em;
 }
 
+/* Punto indicador en amarillo #FBBC04 */
 .brand__dot {
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(251, 188, 4, 0.65);
 }
 
 .nav {
@@ -343,24 +358,23 @@ main:focus {
   color: var(--muted);
   text-decoration: none;
   border-bottom: 2px solid transparent;
-  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), text-shadow var(--t) var(--ease);
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
 .nav a:hover,
 .nav a[aria-current="true"] {
-  color: var(--accent);
-  text-shadow: 0 0 12px rgba(0, 255, 136, 0.45);
+  color: var(--text);
 }
 
 .nav a[aria-current="true"] {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--gold);
 }
 
 .theme-toggle {
   min-height: 2.1rem;
   padding: 0.25rem 0.75rem;
-  background: rgba(12, 43, 29, 0.55);
-  border: 1px solid var(--line);
+  background: rgba(12, 35, 24, 0.6);
+  border: 1px solid var(--gold-soft);
   border-radius: 999px;
   color: var(--muted);
   font-family: var(--font-code);
@@ -370,9 +384,9 @@ main:focus {
 }
 
 .theme-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: rgba(0, 255, 136, 0.1);
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(251, 188, 4, 0.08);
 }
 
 @media (max-width: 46rem) {
@@ -432,23 +446,24 @@ main:focus {
   width: min(110vw, 54rem);
   aspect-ratio: 1;
   transform: translateY(-50%);
-  color: rgba(0, 255, 136, 0.22);
+  color: rgba(34, 139, 91, 0.24);
   pointer-events: none;
 }
 
+/* Planeta en amarillo #FBBC04 y luna en verde oscuro */
 .hero__planet {
-  fill: var(--accent);
-  filter: drop-shadow(0 0 8px var(--accent));
+  fill: var(--gold);
+  filter: drop-shadow(0 0 6px rgba(251, 188, 4, 0.55));
 }
 
 .hero__moon {
-  fill: var(--text);
+  fill: var(--accent-bright);
 }
 
 @media (min-width: 56rem) {
   .hero__orbits {
     right: -6%;
-    color: rgba(0, 255, 136, 0.28);
+    color: rgba(34, 139, 91, 0.3);
   }
 }
 
@@ -462,7 +477,7 @@ main:focus {
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.03em;
-  background: linear-gradient(120deg, #FFFFFF 20%, var(--accent) 100%);
+  background: linear-gradient(125deg, #F0F7F4 25%, #52B788 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -506,10 +521,10 @@ main:focus {
   gap: 0.7rem;
   width: min(100%, 24rem);
   padding: 1.15rem;
-  background: linear-gradient(165deg, rgba(12, 43, 29, 0.78) 0%, rgba(4, 12, 8, 0.92) 100%);
-  border: 1px solid var(--line-strong);
+  background: linear-gradient(165deg, rgba(12, 35, 24, 0.82) 0%, rgba(5, 13, 9, 0.94) 100%);
+  border: 1px solid var(--gold-soft);
   border-radius: 16px;
-  box-shadow: var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: var(--glow), inset 0 1px 0 rgba(251, 188, 4, 0.12);
   backdrop-filter: blur(12px);
 }
 
@@ -520,8 +535,8 @@ main:focus {
   justify-content: center;
   gap: 0.35rem;
   padding: 0.65rem 0.35rem;
-  background: rgba(0, 255, 136, 0.05);
-  border: 1px solid rgba(0, 255, 136, 0.16);
+  background: rgba(20, 58, 40, 0.35);
+  border: 1px solid rgba(34, 139, 91, 0.25);
   border-radius: 10px;
   color: var(--text);
   transition: transform var(--t) var(--ease), border-color var(--t) var(--ease), background var(--t) var(--ease), box-shadow var(--t) var(--ease);
@@ -529,8 +544,8 @@ main:focus {
 
 .tech-dock__item i {
   font-size: 1.65rem;
-  color: var(--accent);
-  transition: transform var(--t) var(--ease), filter var(--t) var(--ease);
+  color: #52B788;
+  transition: transform var(--t) var(--ease), color var(--t) var(--ease);
 }
 
 .tech-dock__item span {
@@ -542,18 +557,18 @@ main:focus {
 
 .tech-dock__item:hover {
   transform: translateY(-3px);
-  background: rgba(0, 255, 136, 0.14);
-  border-color: var(--accent);
-  box-shadow: 0 0 16px rgba(0, 255, 136, 0.28);
+  background: rgba(251, 188, 4, 0.08);
+  border-color: var(--gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
 .tech-dock__item:hover i {
   transform: scale(1.08);
-  filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.65));
+  color: var(--gold);
 }
 
 .tech-dock__item:hover span {
-  color: #FFFFFF;
+  color: var(--text);
 }
 
 @media (min-width: 56rem) {
@@ -583,7 +598,7 @@ main:focus {
   font-family: var(--font-code);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: var(--gold);
   margin-bottom: 0.6rem;
 }
 
@@ -593,8 +608,7 @@ main:focus {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  color: #FFFFFF;
-  text-shadow: 0 0 24px rgba(0, 255, 136, 0.25);
+  color: var(--text);
 }
 
 .section__subtitle {
@@ -614,8 +628,8 @@ main:focus {
   .section__head {
     grid-column: 1 / 5;
     padding: 1.5rem;
-    background: linear-gradient(160deg, rgba(12, 43, 29, 0.65), rgba(4, 12, 8, 0.8));
-    border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(12, 35, 24, 0.72), rgba(5, 13, 9, 0.88));
+    border: 1px solid var(--gold-soft);
     border-radius: 12px;
     backdrop-filter: blur(10px);
   }
@@ -635,7 +649,7 @@ main:focus {
   display: grid;
   gap: 0.85rem;
   padding: 1.35rem 1.5rem;
-  background: linear-gradient(145deg, rgba(12, 43, 29, 0.65) 0%, rgba(5, 14, 10, 0.88) 100%);
+  background: linear-gradient(145deg, rgba(12, 35, 24, 0.68) 0%, rgba(5, 13, 9, 0.9) 100%);
   border: 1px solid var(--line);
   border-radius: 12px;
   backdrop-filter: blur(10px);
@@ -644,7 +658,7 @@ main:focus {
 
 .project:hover {
   transform: translateY(-2px);
-  border-color: var(--accent);
+  border-color: var(--gold);
   box-shadow: var(--glow);
 }
 
@@ -657,7 +671,7 @@ main:focus {
 .project__index {
   font-family: var(--font-code);
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--gold);
 }
 
 .project__name {
@@ -665,12 +679,12 @@ main:focus {
   font-size: var(--fs-project);
   font-weight: 400;
   line-height: 1.25;
-  color: #FFFFFF;
+  color: var(--text);
   transition: color var(--t) var(--ease);
 }
 
 .project:hover .project__name {
-  color: var(--accent);
+  color: var(--gold);
 }
 
 .project__info {
@@ -712,8 +726,8 @@ main:focus {
 /* 10. SOBRE MÍ & TARJETAS FUTURISTAS ------------------------------------- */
 .cyber-card {
   padding: 1.65rem;
-  background: linear-gradient(155deg, rgba(12, 43, 29, 0.72) 0%, rgba(4, 12, 8, 0.9) 100%);
-  border: 1px solid var(--line-strong);
+  background: linear-gradient(155deg, rgba(12, 35, 24, 0.76) 0%, rgba(5, 13, 9, 0.92) 100%);
+  border: 1px solid var(--gold-soft);
   border-radius: 14px;
   box-shadow: var(--glow);
   backdrop-filter: blur(12px);
@@ -726,14 +740,14 @@ main:focus {
 }
 
 .about__text strong {
-  color: var(--accent);
+  color: var(--gold);
   font-weight: 600;
 }
 
 .stack {
   margin-top: 1.5rem;
-  background: rgba(5, 15, 10, 0.78);
-  border: 1px solid var(--line);
+  background: rgba(6, 16, 11, 0.82);
+  border: 1px solid var(--gold-soft);
   border-radius: 12px;
   padding-inline: 1.35rem;
 }
@@ -754,7 +768,7 @@ main:focus {
   font-family: var(--font-display);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--accent);
+  color: var(--gold);
 }
 
 .stack dd {
@@ -789,17 +803,16 @@ main:focus {
   letter-spacing: -0.01em;
   line-height: 1.4;
   overflow-wrap: anywhere;
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--gold);
   padding-bottom: 0.2rem;
-  transition: color var(--t) var(--ease), text-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
 .contact__mail:hover {
-  color: #FFFFFF;
-  border-bottom-color: var(--accent);
-  text-shadow: 0 0 18px rgba(0, 255, 136, 0.65);
+  color: var(--gold);
+  border-bottom-color: var(--gold);
 }
 
 .contact__links {
@@ -814,10 +827,10 @@ main:focus {
   position: sticky;
   bottom: 0;
   z-index: 20;
-  background: rgba(3, 9, 6, 0.85);
+  background: rgba(4, 10, 7, 0.88);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--gold-soft);
 }
 
 .pager__inner {
@@ -835,18 +848,18 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(12, 43, 29, 0.78);
-  color: var(--accent);
-  border: 1px solid var(--line-strong);
+  background: rgba(12, 35, 24, 0.82);
+  color: var(--gold);
+  border: 1px solid var(--gold);
   cursor: pointer;
   transition: transform var(--t) var(--ease), background var(--t) var(--ease), color var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
 .pager__circle:hover:not(:disabled) {
-  background: var(--accent);
-  color: #020805;
-  border-color: var(--accent);
-  box-shadow: var(--glow-strong);
+  background: var(--gold);
+  color: #040806;
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
   transform: scale(1.07);
 }
 
@@ -855,12 +868,12 @@ main:focus {
 }
 
 .pager__circle--next:not(:disabled) {
-  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(16, 185, 129, 0.35));
-  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(20, 58, 40, 0.9), rgba(34, 139, 91, 0.45));
+  border-color: var(--gold);
 }
 
 .pager__circle:disabled {
-  opacity: 0.28;
+  opacity: 0.3;
   cursor: not-allowed;
   border-color: var(--line);
   color: var(--muted);
@@ -885,19 +898,19 @@ main:focus {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(0, 255, 136, 0.2);
+  background: rgba(34, 139, 91, 0.32);
   cursor: pointer;
   transition: width var(--t) var(--ease), background var(--t) var(--ease), box-shadow var(--t) var(--ease);
 }
 
 .pager__dot:hover {
-  background: rgba(0, 255, 136, 0.55);
+  background: rgba(251, 188, 4, 0.6);
 }
 
 .pager__dot.is-active {
   width: 2.6rem;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(251, 188, 4, 0.5);
 }
 
 .pager__counter {
