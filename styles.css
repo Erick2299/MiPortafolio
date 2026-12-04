@@ -2,32 +2,38 @@
    Portafolio de Erick Leandro Pérez Lucero
    Organización: 1 Tokens · 2 Base · 3 Utilidades · 4 Cabecera · 5 Hero
                  6 Secciones · 7 Proyectos · 8 Sobre mí · 9 Contacto
-                 10 Pie · 11 Animaciones · 12 Movimiento reducido
+                 10 Pie · 11 Animación de entrada · 12 Movimiento reducido
    ========================================================================== */
 
 /* 1. TOKENS --------------------------------------------------------------
-   Solo 3 colores base: fondo, texto y acento. El gris de apoyo y las líneas
-   se derivan del texto y el fondo con color-mix(), así que no son colores
-   nuevos. */
+   Paleta: azul noche (texto en claro / fondo en oscuro), niebla (fondo en
+   claro / texto en oscuro) y ultramar (acento). El gris de apoyo y las líneas
+   se derivan con color-mix(), así que no son colores nuevos. El verde solo
+   se usa en el punto de estado de la respuesta del hero. */
 :root {
   color-scheme: light;
 
-  --bg: #F4F5F7;
-  --text: #16191F;
-  --accent: #2447E8;
+  --bg: #EDF0FB;
+  --text: #0A0E2A;
+  --accent: #2F3DF0;
+  --ok: #1F9D6B;
 
-  --muted: color-mix(in srgb, var(--text) 66%, var(--bg));
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
   --line: color-mix(in srgb, var(--text) 16%, var(--bg));
+  --panel: color-mix(in srgb, var(--text) 4.5%, var(--bg));
 
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Michroma", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* Escala tipográfica fluida */
+  /* Escala tipográfica fluida. Michroma es muy ancha: sus tamaños son menores
+     que los de una tipografía normal. */
   --fs-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --fs-lead: clamp(1.1875rem, 1.05rem + 0.7vw, 1.5rem);
-  --fs-title: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-  --fs-hero: clamp(3.75rem, 1.5rem + 11.5vw, 10.5rem);
+  --fs-lead: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --fs-title: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+  --fs-project: clamp(1.125rem, 0.95rem + 0.9vw, 1.5rem);
+  --fs-hero: clamp(2.5rem, 0.25rem + 14.5vw, 9rem);
 
   --header-h: 4rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
@@ -41,18 +47,22 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #12151A;
-    --text: #E8EAEE;
-    --accent: #8FA6FF;
+    --bg: #0A0E2A;
+    --text: #E8ECFF;
+    --accent: #9AA7FF;
+    --ok: #3DDC97;
+    --panel: color-mix(in srgb, var(--text) 6%, var(--bg));
   }
 }
 
 /* Oscuro elegido con el botón */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #12151A;
-  --text: #E8EAEE;
-  --accent: #8FA6FF;
+  --bg: #0A0E2A;
+  --text: #E8ECFF;
+  --accent: #9AA7FF;
+  --ok: #3DDC97;
+  --panel: color-mix(in srgb, var(--text) 6%, var(--bg));
 }
 
 /* 2. BASE ---------------------------------------------------------------- */
@@ -86,6 +96,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 ul {
@@ -111,6 +122,13 @@ main:focus {
 ::selection {
   background: var(--accent);
   color: var(--bg);
+}
+
+/* Clase de Google Fonts para Michroma (el resto del CSS usa --font-display) */
+.michroma-regular {
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* 3. UTILIDADES ---------------------------------------------------------- */
@@ -172,7 +190,8 @@ main:focus {
   padding: 0.75rem 1.5rem;
   background: var(--accent);
   color: var(--bg);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   text-decoration: none;
   border-radius: 6px;
   transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
@@ -195,7 +214,9 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -209,9 +230,7 @@ main:focus {
 
 .brand {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 0.9375rem;
   text-decoration: none;
 }
 
@@ -225,7 +244,8 @@ main:focus {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: var(--fs-small);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
   color: var(--muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -259,7 +279,7 @@ main:focus {
 }
 
 /* En pantallas muy estrechas la marca cede espacio a la navegación */
-@media (max-width: 35rem) {
+@media (max-width: 40rem) {
   .brand {
     display: none;
   }
@@ -267,25 +287,58 @@ main:focus {
 
 /* 5. HERO ---------------------------------------------------------------- */
 .hero {
+  position: relative;
   display: grid;
   align-content: end;
   min-height: min(calc(100svh - var(--header-h)), 58rem);
   padding-block: clamp(2.5rem, 8vw, 6rem);
+  overflow: hidden;
+}
+
+/* Órbitas: un elemento grande y tranquilo detrás del nombre */
+.hero__orbits {
+  position: absolute;
+  top: 50%;
+  right: -22%;
+  width: min(120vw, 62rem);
+  aspect-ratio: 1;
+  transform: translateY(-52%);
+  color: color-mix(in srgb, var(--text) 15%, transparent);
+  pointer-events: none;
+}
+
+.hero__planet {
+  fill: var(--accent);
+}
+
+.hero__moon {
+  fill: var(--text);
+}
+
+@media (min-width: 56rem) {
+  .hero__orbits {
+    right: -8%;
+    color: color-mix(in srgb, var(--text) 28%, transparent);
+  }
+}
+
+.hero__inner {
+  position: relative;
 }
 
 .hero__title {
   font-family: var(--font-display);
   font-size: var(--fs-hero);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 /* Cada línea recorta su contenido: el nombre "sube" al cargar (ver sección 11) */
 .hero__line {
   display: block;
   overflow: hidden;
-  padding-block: 0.06em;
+  padding-block: 0.08em;
 }
 
 .hero__line > span {
@@ -294,12 +347,12 @@ main:focus {
 
 .hero__foot {
   display: grid;
-  gap: 2rem;
+  gap: 2.5rem;
   margin-top: clamp(2.5rem, 7vw, 5rem);
 }
 
 .hero__lead {
-  max-width: 36rem;
+  max-width: 34rem;
   font-size: var(--fs-lead);
   line-height: 1.5;
 }
@@ -309,6 +362,77 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Respuesta de la petición: panel con código */
+.response {
+  justify-self: start;
+  width: min(100%, 24rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.response__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.response__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.response__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.response__body {
+  margin: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.response__body code {
+  font: inherit;
+}
+
+.response b {
+  font-weight: 400;
+}
+
+.response .k {
+  color: var(--accent);
+}
+
+.response .s {
+  color: var(--text);
+}
+
+@media (min-width: 56rem) {
+  .hero__foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .response {
+    justify-self: end;
+  }
 }
 
 /* 6. SECCIONES ----------------------------------------------------------- */
@@ -326,8 +450,8 @@ main:focus {
   font-family: var(--font-display);
   font-size: var(--fs-title);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 @media (min-width: 56rem) {
@@ -363,17 +487,17 @@ main:focus {
 
 .project__name {
   font-family: var(--font-display);
-  font-size: var(--fs-title);
+  font-size: var(--fs-project);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   transition: color var(--t) var(--ease), transform var(--t) var(--ease);
 }
 
 .project__info {
   display: grid;
   gap: 0.9rem;
-  max-width: 34rem;
+  max-width: 36rem;
 }
 
 .project__tech {
@@ -406,7 +530,7 @@ main:focus {
 
 @media (min-width: 48rem) {
   .project {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     column-gap: 2rem;
   }
 }
@@ -435,13 +559,14 @@ main:focus {
 }
 
 .stack dt {
-  font-size: var(--fs-small);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
 @media (min-width: 36rem) {
   .stack__row {
-    grid-template-columns: 9rem minmax(0, 1fr);
+    grid-template-columns: 11rem minmax(0, 1fr);
     gap: 1.5rem;
   }
 }
@@ -456,13 +581,13 @@ main:focus {
 
 .contact__mail {
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 0.7rem + 3.4vw, 3rem);
+  font-size: clamp(0.9375rem, 0.5rem + 2.2vw, 1.75rem);
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.4;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
   text-decoration-color: var(--line);
   transition: color var(--t) var(--ease), text-decoration-color var(--t) var(--ease);
 }
@@ -493,16 +618,31 @@ main:focus {
   gap: 0.5rem 2rem;
 }
 
-/* 11. ANIMACIONES -------------------------------------------------------- */
-/* Un único momento orquestado: el nombre del hero sube al cargar la página */
+/* 11. ANIMACIÓN DE ENTRADA ----------------------------------------------- */
+/* Un único momento orquestado: el nombre sube y, justo después, la respuesta
+   de la petición se escribe línea a línea. */
 @media (prefers-reduced-motion: no-preference) {
   .hero__line > span {
     transform: translateY(105%);
-    animation: rise 600ms var(--ease) forwards;
+    animation: rise 650ms var(--ease) forwards;
   }
 
   .hero__line--second > span {
     animation-delay: 90ms;
+  }
+
+  .response__head,
+  .response .ln {
+    opacity: 0;
+    animation: appear 220ms var(--ease) forwards;
+  }
+
+  .response__head {
+    animation-delay: 650ms;
+  }
+
+  .response .ln {
+    animation-delay: calc(800ms + var(--i) * 110ms);
   }
 
   @keyframes rise {
@@ -511,17 +651,10 @@ main:focus {
     }
   }
 
-  /* Aparición al hacer scroll. Solo se oculta si hay JavaScript (clase .js),
-     así el contenido nunca queda invisible sin él. */
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 300ms var(--ease), transform 300ms var(--ease);
-  }
-
-  .js [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
+  @keyframes appear {
+    to {
+      opacity: 1;
+    }
   }
 }
 

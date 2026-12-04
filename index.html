@@ -22,16 +22,16 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Color de la barra del navegador (script.js lo ajusta al tema activo) -->
-  <meta name="theme-color" content="#F4F5F7">
+  <meta name="theme-color" content="#EDF0FB">
   <meta name="color-scheme" content="light dark">
 
   <!-- Favicon en SVG incrustado: no requiere un archivo extra -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232447E8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F3DF0'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='19' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 
-  <!-- Tipografías: Newsreader (títulos) e Inter (texto) -->
+  <!-- Tipografías: Michroma (títulos y marca) y Hanken Grotesk (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;500&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -86,6 +86,18 @@
 
     <!-- HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <!-- Órbitas decorativas: SVG con currentColor, se adaptan al tema -->
+      <svg class="hero__orbits" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="400" cy="400" r="120"/>
+          <circle cx="400" cy="400" r="220"/>
+          <ellipse cx="400" cy="400" rx="330" ry="150" transform="rotate(-24 400 400)"/>
+          <circle cx="400" cy="400" r="380"/>
+        </g>
+        <circle class="hero__planet" cx="400" cy="180" r="9"/>
+        <circle class="hero__moon" cx="607" cy="325" r="5"/>
+      </svg>
+
       <div class="wrap hero__inner">
         <h1 class="hero__title" id="hero-title">
           <span class="visually-hidden">Erick Leandro Pérez Lucero</span>
@@ -94,15 +106,33 @@
         </h1>
 
         <div class="hero__foot">
-          <p class="hero__lead">
-            Estudiante de DAM y desarrollador back-end junior. Construyo APIs y
-            aplicaciones con Java y Spring Boot para equipos que valoran el
-            código claro y mantenible.
-          </p>
-          <p class="hero__actions">
-            <a class="button" href="mailto:erickleandroperezlucero@gmail.com?subject=Hola%20Erick">Escríbeme</a>
-            <a class="link" href="#proyectos">Ver proyectos</a>
-          </p>
+          <div class="hero__intro">
+            <p class="hero__lead">
+              Estudiante de DAM y desarrollador back-end junior. Construyo APIs y
+              aplicaciones con Java y Spring Boot para equipos que valoran el
+              código claro y mantenible.
+            </p>
+            <p class="hero__actions">
+              <a class="button" href="mailto:erickleandroperezlucero@gmail.com?subject=Hola%20Erick">Escríbeme</a>
+              <a class="link" href="#proyectos">Ver proyectos</a>
+            </p>
+          </div>
+
+          <!-- Respuesta de una petición imaginaria: un guiño al back-end.
+               Es decorativa (la misma información está en el texto de la página). -->
+          <div class="response" aria-hidden="true">
+            <p class="response__head">
+              <span class="response__req">GET /erick</span>
+              <span class="response__status"><i class="response__dot"></i>200 OK</span>
+            </p>
+            <pre class="response__body"><code><span class="ln" style="--i:0">{</span>
+<span class="ln" style="--i:1">  <b class="k">"rol"</b>: <b class="s">"back-end junior"</b>,</span>
+<span class="ln" style="--i:2">  <b class="k">"formacion"</b>: <b class="s">"DAM"</b>,</span>
+<span class="ln" style="--i:3">  <b class="k">"stack"</b>: [<b class="s">"Java"</b>, <b class="s">"Spring Boot"</b>,</span>
+<span class="ln" style="--i:4">            <b class="s">"PHP"</b>, <b class="s">"SQL"</b>],</span>
+<span class="ln" style="--i:5">  <b class="k">"proyectoFinal"</b>: <b class="s">"Versus"</b></span>
+<span class="ln" style="--i:6">}</span></code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -118,36 +148,63 @@
           <!-- Para añadir un proyecto: duplica un <li class="project"> completo. -->
           <ul class="projects">
 
-            <li class="project" data-reveal>
+            <li class="project">
+              <h3 class="project__name">Taquilla Online</h3>
+              <div class="project__info">
+                <p class="project__desc">
+                  Taquilla web de un parque temático, hecha en equipo. Muestra las atracciones y gestiona el pedido completo: compra, resumen, confirmación o cancelación. Usa una conexión Singleton con PDO, sentencias preparadas y transacciones.
+                </p>
+                <p class="project__tech">
+                  <span class="visually-hidden">Tecnologías: </span>PHP, PDO, MariaDB, Docker, Playwright
+                </p>
+                <p class="project__links">
+                  <a class="link" href="https://github.com/Erick2299/PHP-ParqueTematico" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Taquilla Online (se abre en una pestaña nueva)">Repositorio</a>
+                </p>
+              </div>
+            </li>
+
+            <li class="project">
               <h3 class="project__name">Travel Dashboard</h3>
               <div class="project__info">
                 <p class="project__desc">
-                  Panel de viaje que muestra el tiempo y convierte euros a la
-                  moneda local de cinco ciudades, con datos en tiempo real de
-                  dos APIs.
+                  Panel de viaje que muestra el tiempo y convierte euros a la moneda local de cinco ciudades, con datos en tiempo real de dos APIs.
                 </p>
                 <p class="project__tech">
                   <span class="visually-hidden">Tecnologías: </span>JavaScript, Fetch API, async/await, HTML, CSS
                 </p>
                 <p class="project__links">
-                  <a class="link" href="https://github.com/Erick2299/TravelDashBoard" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Travel Dashboard en GitHub (se abre en una pestaña nueva)">Repositorio</a>
+                  <a class="link" href="https://github.com/Erick2299/TravelDashBoard" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Travel Dashboard (se abre en una pestaña nueva)">Repositorio</a>
                   <a class="link" href="https://travel-dash-board.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Demo de Travel Dashboard (se abre en una pestaña nueva)">Demo</a>
                 </p>
               </div>
             </li>
 
-            <li class="project" data-reveal>
+            <li class="project">
+              <h3 class="project__name">Snake Game</h3>
+              <div class="project__info">
+                <p class="project__desc">
+                  El clásico de la serpiente con estética de terminal retro. Resuelve dos fallos típicos del género: la inversión de dirección con pulsaciones rápidas y la colisión con la propia cola.
+                </p>
+                <p class="project__tech">
+                  <span class="visually-hidden">Tecnologías: </span>Python, Pygame
+                </p>
+                <p class="project__links">
+                  <a class="link" href="https://github.com/Erick2299/Snake-Game" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Snake Game (se abre en una pestaña nueva)">Repositorio</a>
+                </p>
+              </div>
+            </li>
+
+            <li class="project">
               <h3 class="project__name">Resume</h3>
               <div class="project__info">
                 <p class="project__desc">
-                  Currículum web responsive hecho desde cero, con animaciones
-                  CSS y formulario de contacto.
+                  Currículum web responsive hecho desde cero, con animaciones CSS y formulario de contacto.
                 </p>
                 <p class="project__tech">
                   <span class="visually-hidden">Tecnologías: </span>HTML, CSS, Flexbox, CSS Grid
                 </p>
                 <p class="project__links">
-                  <a class="link" href="https://github.com/Erick2299/Resume" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Resume en GitHub (se abre en una pestaña nueva)">Repositorio</a>
+                  <a class="link" href="https://github.com/Erick2299/Resume" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Resume (se abre en una pestaña nueva)">Repositorio</a>
                   <a class="link" href="https://resume-omega-bay-31.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Demo de Resume (se abre en una pestaña nueva)">Demo</a>
                 </p>
               </div>
@@ -155,7 +212,7 @@
 
           </ul>
 
-          <p class="projects__more" data-reveal>
+          <p class="projects__more">
             Hay más en camino. Mientras tanto, todo mi código está en
             <a class="link" href="https://github.com/Erick2299?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
@@ -171,7 +228,7 @@
         </div>
 
         <div class="section__body">
-          <p class="about__text" data-reveal>
+          <p class="about__text">
             Estudio el ciclo de Desarrollo de Aplicaciones Multiplataforma y me
             estoy especializando en back-end: bases de datos, lógica en Java y
             APIs con Spring Boot. Me gusta entender cada capa de una aplicación,
@@ -180,7 +237,7 @@
             equipo.
           </p>
 
-          <dl class="stack" data-reveal>
+          <dl class="stack">
             <div class="stack__row">
               <dt>Back-end</dt>
               <dd>Java, Spring Boot, PHP, Python, C#</dd>
@@ -214,13 +271,13 @@
         </div>
 
         <div class="section__body">
-          <p class="contact__lead" data-reveal>
+          <p class="contact__lead">
             ¿Tienes una oportunidad, un proyecto o una pregunta? Escríbeme.
           </p>
-          <p data-reveal>
-            <a class="contact__mail" href="mailto:erickleandroperezlucero@gmail.com">erickleandroperezlucero@gmail.com</a>
+          <p>
+            <a class="contact__mail" href="mailto:erickleandroperezlucero@gmail.com">erickleandroperezlucero@<wbr>gmail.com</a>
           </p>
-          <ul class="contact__links" data-reveal>
+          <ul class="contact__links">
             <li><a class="link" href="https://github.com/Erick2299" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a class="link" href="https://www.linkedin.com/in/erickperezlucero/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>

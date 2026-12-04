@@ -1,6 +1,6 @@
 /* ==========================================================================
    Portafolio de Erick Leandro Pérez Lucero
-   1 Tema claro/oscuro · 2 Aparición al hacer scroll · 3 Enlace activo · 4 Año
+   1 Tema claro/oscuro · 2 Enlace activo · 3 Año
    ========================================================================== */
 (() => {
   'use strict';
@@ -54,28 +54,7 @@
   prefersDark.addEventListener('change', syncThemeUI);
   syncThemeUI();
 
-  /* 2. APARICIÓN AL HACER SCROLL -------------------------------------------
-     IntersectionObserver avisa cuando un elemento entra en pantalla; sin él
-     (navegadores antiguos) todo se muestra directamente. */
-  const revealItems = document.querySelectorAll('[data-reveal]');
-
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target); // Solo aparece una vez
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
-    );
-    revealItems.forEach((item) => revealObserver.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  }
-
-  /* 3. ENLACE ACTIVO SEGÚN LA SECCIÓN VISIBLE ------------------------------
+  /* 2. ENLACE ACTIVO SEGÚN LA SECCIÓN VISIBLE ------------------------------
      Se observa una franja fina a mitad de pantalla: la sección que la cruza
      es la "actual". Si es el hero, ningún enlace queda marcado. */
   const navLinks = document.querySelectorAll('.nav a[href^="#"]');
@@ -103,7 +82,7 @@
     });
   }
 
-  /* 4. AÑO DEL PIE --------------------------------------------------------- */
+  /* 3. AÑO DEL PIE --------------------------------------------------------- */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
