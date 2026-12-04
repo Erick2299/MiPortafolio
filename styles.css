@@ -1,68 +1,64 @@
 /* ==========================================================================
-   Portafolio de Erick Leandro Pérez Lucero
-   Organización: 1 Tokens · 2 Base · 3 Utilidades · 4 Cabecera · 5 Hero
-                 6 Secciones · 7 Proyectos · 8 Sobre mí · 9 Contacto
-                 10 Pie · 11 Animación de entrada · 12 Movimiento reducido
+   Portafolio de Erick Leandro Pérez Lucero — Edición Futurista Verde & Negro
    ========================================================================== */
 
-/* 1. TOKENS --------------------------------------------------------------
-   Paleta: azul noche (texto en claro / fondo en oscuro), niebla (fondo en
-   claro / texto en oscuro) y ultramar (acento). El gris de apoyo y las líneas
-   se derivan con color-mix(), así que no son colores nuevos. El verde solo
-   se usa en el punto de estado de la respuesta del hero. */
+/* 1. TOKENS -------------------------------------------------------------- */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --bg: #EDF0FB;
-  --text: #0A0E2A;
-  --accent: #2F3DF0;
-  --ok: #1F9D6B;
+  /* Paleta principal: Negro obsidiana, verde bosque profundo y verde neón cibernético */
+  --bg: #030705;
+  --bg-elevated: #07130D;
+  --forest: #0C2B1D;
+  --forest-mid: #134630;
+  --text: #E6FFF2;
+  --accent: #00FF88;
+  --accent-secondary: #10B981;
+  --cyan-glow: #00E5A0;
+  --ok: #00FF88;
 
-  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
-  --line: color-mix(in srgb, var(--text) 16%, var(--bg));
-  --panel: color-mix(in srgb, var(--text) 4.5%, var(--bg));
+  --muted: #88B39D;
+  --line: rgba(0, 255, 136, 0.22);
+  --line-strong: rgba(0, 255, 136, 0.48);
+  --panel: rgba(8, 26, 18, 0.72);
+  --glow: 0 0 24px rgba(0, 255, 136, 0.22);
+  --glow-strong: 0 0 32px rgba(0, 255, 136, 0.42);
 
   --font-display: "Michroma", "Segoe UI", system-ui, sans-serif;
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-code: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* Escala tipográfica fluida. Michroma es muy ancha: sus tamaños son menores
-     que los de una tipografía normal. */
   --fs-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --fs-lead: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
-  --fs-title: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
-  --fs-project: clamp(1.125rem, 0.95rem + 0.9vw, 1.5rem);
-  --fs-hero: clamp(2.5rem, 0.25rem + 14.5vw, 9rem);
+  --fs-body: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+  --fs-lead: clamp(1.075rem, 1rem + 0.45vw, 1.3rem);
+  --fs-title: clamp(1.35rem, 1.05rem + 1.2vw, 1.9rem);
+  --fs-project: clamp(1.05rem, 0.92rem + 0.75vw, 1.35rem);
+  --fs-hero: clamp(2.4rem, 0.25rem + 12.5vw, 7.8rem);
 
   --header-h: 4rem;
+  --pager-h: 4.5rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
-  --section-y: clamp(4.5rem, 11vw, 9rem);
 
-  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
-  --t: 250ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t: 280ms;
 }
 
-/* Oscuro por preferencia del sistema, salvo que la persona haya elegido claro */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0A0E2A;
-    --text: #E8ECFF;
-    --accent: #9AA7FF;
-    --ok: #3DDC97;
-    --panel: color-mix(in srgb, var(--text) 6%, var(--bg));
-  }
-}
-
-/* Oscuro elegido con el botón */
-:root[data-theme="dark"] {
+/* Variante Esmeralda Intenso (más verde oscuro saturado) al pulsar el botón de tema */
+:root[data-theme="light"] {
   color-scheme: dark;
-  --bg: #0A0E2A;
-  --text: #E8ECFF;
-  --accent: #9AA7FF;
-  --ok: #3DDC97;
-  --panel: color-mix(in srgb, var(--text) 6%, var(--bg));
+  --bg: #061A11;
+  --bg-elevated: #0B2B1D;
+  --forest: #11422C;
+  --forest-mid: #195E3F;
+  --text: #F0FFF7;
+  --accent: #34FF9E;
+  --accent-secondary: #10B981;
+  --cyan-glow: #5EEAD4;
+  --ok: #34FF9E;
+  --muted: #A3D4BC;
+  --line: rgba(52, 255, 158, 0.28);
+  --line-strong: rgba(52, 255, 158, 0.58);
+  --panel: rgba(11, 43, 29, 0.8);
 }
 
 /* 2. BASE ---------------------------------------------------------------- */
@@ -78,25 +74,23 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--header-h);
-}
-
-/* Scroll suave solo si la persona no ha pedido menos movimiento */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  height: 100%;
 }
 
 body {
-  background: var(--bg);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 0%, var(--forest) 0%, var(--bg) 68%);
+  background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  position: relative;
 }
 
 ul {
@@ -108,30 +102,73 @@ a {
   color: inherit;
 }
 
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
 main:focus {
   outline: none;
 }
 
-/* Foco visible y consistente para teclado */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--bg);
+  color: #020504;
 }
 
-/* Clase de Google Fonts para Michroma (el resto del CSS usa --font-display) */
-.michroma-regular {
-  font-family: "Michroma", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+/* 3. FONDO FUTURISTA (REJILLA Y RESPLANDORES) ---------------------------- */
+.cyber-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-/* 3. UTILIDADES ---------------------------------------------------------- */
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 136, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 85%);
+}
+
+.cyber-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.45;
+}
+
+.cyber-glow--1 {
+  width: 36rem;
+  height: 36rem;
+  top: -10rem;
+  right: -8rem;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+}
+
+.cyber-glow--2 {
+  width: 32rem;
+  height: 32rem;
+  bottom: -8rem;
+  left: -8rem;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.2), transparent 70%);
+}
+
+/* 4. UTILIDADES ---------------------------------------------------------- */
 .wrap {
   width: 100%;
   max-width: 76rem;
@@ -155,10 +192,11 @@ main:focus {
   position: absolute;
   left: var(--gutter);
   top: 0.75rem;
-  z-index: 20;
+  z-index: 30;
   padding: 0.6rem 1rem;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  color: #020504;
+  font-weight: 600;
   text-decoration: none;
   border-radius: 6px;
   transform: translateY(-200%);
@@ -168,55 +206,92 @@ main:focus {
   transform: none;
 }
 
-/* Enlace de texto con subrayado fino */
 .link {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  text-decoration-color: var(--line);
-  transition: color var(--t) var(--ease), text-decoration-color var(--t) var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.1em;
+  font-weight: 500;
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), text-shadow var(--t) var(--ease);
 }
 
 .link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+  color: #FFFFFF;
+  border-bottom-color: var(--accent);
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
 }
 
-/* Botón principal */
+/* Botones futuristas */
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--accent);
-  color: var(--bg);
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.45rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  color: #020805;
   font-family: var(--font-display);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
+  box-shadow: var(--glow);
+  cursor: pointer;
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), filter var(--t) var(--ease);
 }
 
 .button:hover {
-  opacity: 0.88;
+  filter: brightness(1.08);
+  box-shadow: var(--glow-strong);
+  transform: translateY(-1px);
 }
 
 .button:active {
   transform: translateY(1px);
 }
 
-.button:focus-visible {
-  outline-color: var(--text);
+.button--ghost {
+  background: rgba(12, 43, 29, 0.45);
+  color: var(--accent);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
 }
 
-/* 4. CABECERA ------------------------------------------------------------ */
+.button--ghost:hover {
+  background: rgba(0, 255, 136, 0.14);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  box-shadow: var(--glow);
+}
+
+/* Etiquetas / Chips */
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.26);
+  border-radius: 999px;
+}
+
+/* 5. CABECERA ------------------------------------------------------------ */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  z-index: 20;
+  background: rgba(3, 9, 6, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -229,14 +304,27 @@ main:focus {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  color: var(--text);
   text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.brand__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
 }
 
 .nav {
   display: flex;
-  gap: clamp(0.75rem, 3vw, 2rem);
+  gap: clamp(0.6rem, 2.5vw, 1.75rem);
   margin-left: auto;
 }
 
@@ -246,69 +334,107 @@ main:focus {
   min-height: 2.75rem;
   font-family: var(--font-display);
   font-size: 0.6875rem;
+  letter-spacing: 0.04em;
   color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
+  border-bottom: 2px solid transparent;
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), text-shadow var(--t) var(--ease);
 }
 
 .nav a:hover,
 .nav a[aria-current="true"] {
-  color: var(--text);
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.45);
 }
 
-/* Enlace activo según la sección visible (lo marca script.js) */
 .nav a[aria-current="true"] {
   border-bottom-color: var(--accent);
 }
 
 .theme-toggle {
-  min-height: 2.75rem;
-  padding: 0 0.25rem;
-  background: none;
-  border: 0;
+  min-height: 2.1rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(12, 43, 29, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 999px;
   color: var(--muted);
-  font: inherit;
-  font-size: var(--fs-small);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
   cursor: pointer;
-  transition: color var(--t) var(--ease);
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), background var(--t) var(--ease);
 }
 
 .theme-toggle:hover {
   color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(0, 255, 136, 0.1);
 }
 
-/* En pantallas muy estrechas la marca cede espacio a la navegación */
-@media (max-width: 40rem) {
+@media (max-width: 46rem) {
   .brand {
     display: none;
   }
 }
 
-/* 5. HERO ---------------------------------------------------------------- */
+/* 6. CONTENEDOR DE DIAPOSITIVAS (DECK / SLIDES) --------------------------- */
+.deck {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Cuando JS está activo, solo se muestra la sección activa (.is-active) */
+.js .slide {
+  display: none;
+}
+
+.js .slide.is-active {
+  display: block;
+  animation: slideEnter 420ms var(--ease) both;
+}
+
+.js .hero.slide.is-active {
+  display: grid;
+}
+
+@keyframes slideEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* 7. HERO ---------------------------------------------------------------- */
 .hero {
   position: relative;
   display: grid;
-  align-content: end;
-  min-height: min(calc(100svh - var(--header-h)), 58rem);
-  padding-block: clamp(2.5rem, 8vw, 6rem);
+  align-content: center;
+  min-height: calc(100svh - var(--header-h) - var(--pager-h) - 3.5rem);
   overflow: hidden;
 }
 
-/* Órbitas: un elemento grande y tranquilo detrás del nombre */
 .hero__orbits {
   position: absolute;
   top: 50%;
-  right: -22%;
-  width: min(120vw, 62rem);
+  right: -18%;
+  width: min(110vw, 54rem);
   aspect-ratio: 1;
-  transform: translateY(-52%);
-  color: color-mix(in srgb, var(--text) 15%, transparent);
+  transform: translateY(-50%);
+  color: rgba(0, 255, 136, 0.22);
   pointer-events: none;
 }
 
 .hero__planet {
   fill: var(--accent);
+  filter: drop-shadow(0 0 8px var(--accent));
 }
 
 .hero__moon {
@@ -317,13 +443,43 @@ main:focus {
 
 @media (min-width: 56rem) {
   .hero__orbits {
-    right: -8%;
-    color: color-mix(in srgb, var(--text) 28%, transparent);
+    right: -6%;
+    color: rgba(0, 255, 136, 0.28);
   }
 }
 
 .hero__inner {
   position: relative;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 1.25rem;
+  background: rgba(12, 43, 29, 0.65);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.badge__pulse {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
 }
 
 .hero__title {
@@ -332,13 +488,16 @@ main:focus {
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.03em;
+  background: linear-gradient(120deg, #FFFFFF 20%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Cada línea recorta su contenido: el nombre "sube" al cargar (ver sección 11) */
 .hero__line {
   display: block;
   overflow: hidden;
-  padding-block: 0.08em;
+  padding-block: 0.06em;
 }
 
 .hero__line > span {
@@ -347,42 +506,46 @@ main:focus {
 
 .hero__foot {
   display: grid;
-  gap: 2.5rem;
-  margin-top: clamp(2.5rem, 7vw, 5rem);
+  gap: 2rem;
+  margin-top: clamp(1.75rem, 4.5vw, 3.25rem);
 }
 
 .hero__lead {
   max-width: 34rem;
   font-size: var(--fs-lead);
-  line-height: 1.5;
+  line-height: 1.55;
+  color: var(--text);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: 1rem;
+  margin-top: 1.75rem;
 }
 
-/* Respuesta de la petición: panel con código */
+/* Panel de terminal / respuesta API */
 .response {
   justify-self: start;
-  width: min(100%, 24rem);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  width: min(100%, 25rem);
+  background: linear-gradient(165deg, rgba(12, 43, 29, 0.85) 0%, rgba(4, 12, 8, 0.92) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
   font-family: var(--font-code);
   font-size: 0.8125rem;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .response__head {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.7rem 1.1rem;
+  padding: 0.65rem 1.1rem;
   border-bottom: 1px solid var(--line);
+  background: rgba(0, 255, 136, 0.05);
   color: var(--muted);
 }
 
@@ -390,7 +553,8 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .response__dot {
@@ -398,11 +562,12 @@ main:focus {
   height: 0.5rem;
   border-radius: 50%;
   background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
 }
 
 .response__body {
   margin: 0;
-  padding: 1rem 1.1rem 1.1rem;
+  padding: 0.95rem 1.1rem 1.05rem;
   overflow-x: auto;
   white-space: pre;
 }
@@ -420,7 +585,7 @@ main:focus {
 }
 
 .response .s {
-  color: var(--text);
+  color: #D2FFE8;
 }
 
 @media (min-width: 56rem) {
@@ -435,15 +600,23 @@ main:focus {
   }
 }
 
-/* 6. SECCIONES ----------------------------------------------------------- */
+/* 8. SECCIONES ----------------------------------------------------------- */
 .section {
-  padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
 }
 
 .section__grid {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.section__tag {
+  display: inline-block;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
 }
 
 .section__title {
@@ -452,37 +625,71 @@ main:focus {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  color: #FFFFFF;
+  text-shadow: 0 0 24px rgba(0, 255, 136, 0.25);
+}
+
+.section__subtitle {
+  margin-top: 0.85rem;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 @media (min-width: 56rem) {
   .section__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 2rem;
+    column-gap: 2.5rem;
+    align-items: start;
   }
 
   .section__head {
-    grid-column: 1 / 4;
-    align-self: start;
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
+    grid-column: 1 / 5;
+    padding: 1.5rem;
+    background: linear-gradient(160deg, rgba(12, 43, 29, 0.65), rgba(4, 12, 8, 0.8));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
   }
 
   .section__body {
-    grid-column: 4 / 13;
+    grid-column: 5 / 13;
   }
 }
 
-/* 7. PROYECTOS ----------------------------------------------------------- */
-.project {
+/* 9. PROYECTOS ----------------------------------------------------------- */
+.projects {
   display: grid;
-  gap: 1rem;
-  padding-block: clamp(1.75rem, 4vw, 2.75rem);
-  border-top: 1px solid var(--line);
+  gap: 1.15rem;
 }
 
-.project:first-child {
-  padding-top: 0;
-  border-top: 0;
+.project {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.35rem 1.5rem;
+  background: linear-gradient(145deg, rgba(12, 43, 29, 0.65) 0%, rgba(5, 14, 10, 0.88) 100%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: transform var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+
+.project:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.project__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.project__index {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--accent);
 }
 
 .project__name {
@@ -490,123 +697,265 @@ main:focus {
   font-size: var(--fs-project);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: -0.01em;
-  transition: color var(--t) var(--ease), transform var(--t) var(--ease);
+  color: #FFFFFF;
+  transition: color var(--t) var(--ease);
+}
+
+.project:hover .project__name {
+  color: var(--accent);
 }
 
 .project__info {
   display: grid;
-  gap: 0.9rem;
-  max-width: 36rem;
+  gap: 0.75rem;
+}
+
+.project__desc {
+  color: var(--text);
+  font-size: 0.95rem;
 }
 
 .project__tech {
-  font-size: var(--fs-small);
-  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
 .project__links {
   display: flex;
-  gap: 1.5rem;
-}
-
-/* Hover sutil: el título toma el acento y se desplaza unos píxeles */
-@media (hover: hover) {
-  .project:hover .project__name {
-    color: var(--accent);
-    transform: translateX(0.5rem);
-  }
-}
-
-.project:focus-within .project__name {
-  color: var(--accent);
+  gap: 1.25rem;
+  margin-top: 0.15rem;
 }
 
 .projects__more {
-  padding-top: clamp(1.75rem, 4vw, 2.75rem);
-  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  font-size: var(--fs-small);
   color: var(--muted);
 }
 
 @media (min-width: 48rem) {
   .project {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    column-gap: 2rem;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    column-gap: 1.75rem;
+    align-items: start;
   }
 }
 
-/* 8. SOBRE MÍ ------------------------------------------------------------ */
+/* 10. SOBRE MÍ & TARJETAS FUTURISTAS ------------------------------------- */
+.cyber-card {
+  padding: 1.65rem;
+  background: linear-gradient(155deg, rgba(12, 43, 29, 0.72) 0%, rgba(4, 12, 8, 0.9) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(12px);
+}
+
 .about__text {
-  max-width: 38rem;
   font-size: var(--fs-lead);
-  line-height: 1.55;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.about__text strong {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .stack {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-  max-width: 38rem;
+  margin-top: 1.5rem;
+  background: rgba(5, 15, 10, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding-inline: 1.35rem;
 }
 
 .stack__row {
   display: grid;
-  gap: 0.25rem;
-  padding-block: 1rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.95rem;
   border-top: 1px solid var(--line);
 }
 
-.stack__row:last-child {
-  border-bottom: 1px solid var(--line);
+.stack__row:first-child {
+  border-top: 0;
 }
 
 .stack dt {
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
 @media (min-width: 36rem) {
   .stack__row {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 1.25rem;
   }
 }
 
-/* 9. CONTACTO ------------------------------------------------------------ */
+/* 11. CONTACTO ----------------------------------------------------------- */
+.cyber-card--contact {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+
 .contact__lead {
-  max-width: 30rem;
+  max-width: 34rem;
   font-size: var(--fs-lead);
   line-height: 1.5;
   margin-bottom: 1.5rem;
 }
 
 .contact__mail {
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(0.9375rem, 0.5rem + 2.2vw, 1.75rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(0.9rem, 0.5rem + 2vw, 1.55rem);
+  letter-spacing: -0.01em;
   line-height: 1.4;
   overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  text-decoration-color: var(--line);
-  transition: color var(--t) var(--ease), text-decoration-color var(--t) var(--ease);
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.2rem;
+  transition: color var(--t) var(--ease), text-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
 .contact__mail:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+  color: #FFFFFF;
+  border-bottom-color: var(--accent);
+  text-shadow: 0 0 18px rgba(0, 255, 136, 0.65);
 }
 
 .contact__links {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin-top: 2rem;
 }
 
-/* 10. PIE ---------------------------------------------------------------- */
+/* 12. BARRA DE PAGINACIÓN (ATRÁS / SIGUIENTE) ---------------------------- */
+.pager {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(3, 9, 6, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.pager__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--pager-h);
+}
+
+.pager__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.65rem;
+  padding: 0.55rem 1.2rem;
+  background: rgba(12, 43, 29, 0.72);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--t) var(--ease);
+}
+
+.pager__btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #020805;
+  border-color: var(--accent);
+  box-shadow: var(--glow-strong);
+}
+
+.pager__btn--next:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(16, 185, 129, 0.35));
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.pager__btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  border-color: var(--line);
+}
+
+.pager__status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pager__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pager__dot {
+  width: 1.65rem;
+  height: 0.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 255, 136, 0.2);
+  cursor: pointer;
+  transition: width var(--t) var(--ease), background var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+
+.pager__dot:hover {
+  background: rgba(0, 255, 136, 0.55);
+}
+
+.pager__dot.is-active {
+  width: 2.6rem;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.pager__counter {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 34rem) {
+  .pager__counter {
+    display: none;
+  }
+  .pager__btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* 13. PIE ---------------------------------------------------------------- */
 .site-footer {
-  padding-block: 2rem;
+  position: relative;
+  z-index: 1;
+  padding-block: 1.15rem;
   border-top: 1px solid var(--line);
+  background: rgba(2, 6, 4, 0.95);
   font-size: var(--fs-small);
   color: var(--muted);
 }
@@ -618,9 +967,7 @@ main:focus {
   gap: 0.5rem 2rem;
 }
 
-/* 11. ANIMACIÓN DE ENTRADA ----------------------------------------------- */
-/* Un único momento orquestado: el nombre sube y, justo después, la respuesta
-   de la petición se escribe línea a línea. */
+/* 14. ANIMACIÓN DE ENTRADA HERO ------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
   .hero__line > span {
     transform: translateY(105%);
@@ -638,11 +985,11 @@ main:focus {
   }
 
   .response__head {
-    animation-delay: 650ms;
+    animation-delay: 450ms;
   }
 
   .response .ln {
-    animation-delay: calc(800ms + var(--i) * 110ms);
+    animation-delay: calc(580ms + var(--i) * 90ms);
   }
 
   @keyframes rise {
@@ -658,15 +1005,15 @@ main:focus {
   }
 }
 
-/* 12. MOVIMIENTO REDUCIDO ------------------------------------------------ */
-/* Sin animaciones de entrada ni desplazamientos; los cambios de color se mantienen */
+/* 15. MOVIMIENTO REDUCIDO ------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .project__name,
-  .button {
-    transition: none;
+  .js .slide.is-active {
+    animation: none;
   }
-
-  .project:hover .project__name {
-    transform: none;
+  .project,
+  .button,
+  .pager__btn,
+  .pager__dot {
+    transition: none;
   }
 }
