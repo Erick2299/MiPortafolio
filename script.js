@@ -1,6 +1,6 @@
 /* ==========================================================================
    Portafolio de Erick Leandro Pérez Lucero
-   1 Tema · 2 Navegación por secciones (Siguiente / Atrás / Teclado) · 3 Año
+   1 Tema · 2 Navegación por secciones (Flechas redondas / Teclado)
    ========================================================================== */
 (() => {
   'use strict';
@@ -40,7 +40,7 @@
   }
   syncThemeUI();
 
-  /* 2. NAVEGACIÓN POR SECCIONES (SLIDES CON SIGUIENTE Y ATRÁS) ------------- */
+  /* 2. NAVEGACIÓN POR SECCIONES -------------------------------------------- */
   const slides = [...document.querySelectorAll('.slide')];
   const navLinks = [...document.querySelectorAll('.nav a[data-goto]')];
   const dots = [...document.querySelectorAll('.pager__dot[data-goto]')];
@@ -87,13 +87,10 @@
 
     if (btnNext) {
       btnNext.disabled = activeIndex === slides.length - 1;
-      const nextLabel = btnNext.querySelector('.pager__label');
-      if (nextLabel) {
-        nextLabel.textContent =
-          activeIndex < slides.length - 1
-            ? `Siguiente: ${sectionNames[activeIndex + 1]}`
-            : 'Fin';
-      }
+      btnNext.title =
+        activeIndex < slides.length - 1
+          ? `Siguiente: ${sectionNames[activeIndex + 1]}`
+          : 'Última sección';
     }
 
     if (counter) {
@@ -109,7 +106,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Clic en botones de navegación, cabecera, dots y enlaces con data-goto
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-goto]');
     if (!trigger) return;
@@ -128,7 +124,6 @@
     btnNext.addEventListener('click', () => goToSlide(activeIndex + 1));
   }
 
-  // Navegación con flechas del teclado (Izquierda / Derecha)
   document.addEventListener('keydown', (event) => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -140,12 +135,7 @@
     }
   });
 
-  // Cargar sección inicial si la URL trae un #hash (ej. #proyectos)
   const initialHash = window.location.hash.slice(1);
   const hashIndex = slides.findIndex((s) => s.id === initialHash);
   goToSlide(hashIndex >= 0 ? hashIndex : 0, false);
-
-  /* 3. AÑO DEL PIE --------------------------------------------------------- */
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
 })();

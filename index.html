@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Color de la barra del navegador -->
-  <meta name="theme-color" content="#040806">
+  <meta name="theme-color" content="#030705">
   <meta name="color-scheme" content="dark light">
 
   <!-- Favicon en SVG incrustado con paleta verde neón / negro -->
@@ -32,9 +32,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
 
+  <!-- Devicon para los iconos oficiales de lenguajes y tecnologías -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Aplica el tema guardado antes del primer pintado (por defecto oscuro futurista) -->
+  <!-- Aplica el tema guardado antes del primer pintado -->
   <script>
     (function () {
       var r = document.documentElement;
@@ -93,7 +96,7 @@
         <a href="#contacto" data-goto="3">Contacto</a>
       </nav>
 
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar contraste de tema">Modo esmeralda</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar contraste de tema">Verde esmeralda</button>
     </div>
   </header>
 
@@ -115,7 +118,6 @@
         </svg>
 
         <div class="wrap hero__inner">
-          <p class="hero__badge"><span class="badge__pulse"></span> SYSTEM // ONLINE · 01 / 04</p>
           <h1 class="hero__title" id="hero-title">
             <span class="visually-hidden">Erick Leandro Pérez Lucero</span>
             <span class="hero__line" aria-hidden="true"><span>Erick</span></span>
@@ -135,19 +137,56 @@
               </p>
             </div>
 
-            <!-- Respuesta de una petición imaginaria -->
-            <div class="response" aria-hidden="true">
-              <p class="response__head">
-                <span class="response__req">GET /api/v1/erick</span>
-                <span class="response__status"><i class="response__dot"></i>200 OK</span>
-              </p>
-              <pre class="response__body"><code><span class="ln" style="--i:0">{</span>
-<span class="ln" style="--i:1">  <b class="k">"rol"</b>: <b class="s">"back-end junior"</b>,</span>
-<span class="ln" style="--i:2">  <b class="k">"formacion"</b>: <b class="s">"DAM"</b>,</span>
-<span class="ln" style="--i:3">  <b class="k">"stack"</b>: [<b class="s">"Java"</b>, <b class="s">"Spring Boot"</b>,</span>
-<span class="ln" style="--i:4">            <b class="s">"PHP"</b>, <b class="s">"SQL"</b>],</span>
-<span class="ln" style="--i:5">  <b class="k">"proyectoFinal"</b>: <b class="s">"Versus"</b></span>
-<span class="ln" style="--i:6">}</span></code></pre>
+            <!-- Panel de iconos de lenguajes y tecnologías -->
+            <div class="tech-dock" aria-label="Lenguajes y tecnologías principales">
+              <div class="tech-dock__item" title="Java">
+                <i class="devicon-java-plain" aria-hidden="true"></i>
+                <span>Java</span>
+              </div>
+              <div class="tech-dock__item" title="Spring Boot">
+                <i class="devicon-spring-original" aria-hidden="true"></i>
+                <span>Spring</span>
+              </div>
+              <div class="tech-dock__item" title="PHP">
+                <i class="devicon-php-plain" aria-hidden="true"></i>
+                <span>PHP</span>
+              </div>
+              <div class="tech-dock__item" title="Python">
+                <i class="devicon-python-plain" aria-hidden="true"></i>
+                <span>Python</span>
+              </div>
+              <div class="tech-dock__item" title="C#">
+                <i class="devicon-csharp-plain" aria-hidden="true"></i>
+                <span>C#</span>
+              </div>
+              <div class="tech-dock__item" title="SQL / MariaDB">
+                <i class="devicon-mysql-original" aria-hidden="true"></i>
+                <span>SQL</span>
+              </div>
+              <div class="tech-dock__item" title="Kotlin">
+                <i class="devicon-kotlin-plain" aria-hidden="true"></i>
+                <span>Kotlin</span>
+              </div>
+              <div class="tech-dock__item" title="Swift">
+                <i class="devicon-swift-plain" aria-hidden="true"></i>
+                <span>Swift</span>
+              </div>
+              <div class="tech-dock__item" title="JavaScript">
+                <i class="devicon-javascript-plain" aria-hidden="true"></i>
+                <span>JS</span>
+              </div>
+              <div class="tech-dock__item" title="HTML5">
+                <i class="devicon-html5-plain" aria-hidden="true"></i>
+                <span>HTML</span>
+              </div>
+              <div class="tech-dock__item" title="CSS3">
+                <i class="devicon-css3-plain" aria-hidden="true"></i>
+                <span>CSS</span>
+              </div>
+              <div class="tech-dock__item" title="Docker">
+                <i class="devicon-docker-plain" aria-hidden="true"></i>
+                <span>Docker</span>
+              </div>
             </div>
           </div>
         </div>
@@ -176,11 +215,11 @@
                   </p>
                   <p class="project__tech">
                     <span class="visually-hidden">Tecnologías: </span>
-                    <span class="chip">PHP</span>
+                    <span class="chip"><i class="devicon-php-plain"></i> PHP</span>
                     <span class="chip">PDO</span>
-                    <span class="chip">MariaDB</span>
-                    <span class="chip">Docker</span>
-                    <span class="chip">Playwright</span>
+                    <span class="chip"><i class="devicon-mariadb-original"></i> MariaDB</span>
+                    <span class="chip"><i class="devicon-docker-plain"></i> Docker</span>
+                    <span class="chip"><i class="devicon-playwright-plain"></i> Playwright</span>
                   </p>
                   <p class="project__links">
                     <a class="link" href="https://github.com/Erick2299/PHP-ParqueTematico" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Taquilla Online (se abre en una pestaña nueva)">Repositorio ↗</a>
@@ -199,11 +238,11 @@
                   </p>
                   <p class="project__tech">
                     <span class="visually-hidden">Tecnologías: </span>
-                    <span class="chip">JavaScript</span>
+                    <span class="chip"><i class="devicon-javascript-plain"></i> JavaScript</span>
                     <span class="chip">Fetch API</span>
                     <span class="chip">async/await</span>
-                    <span class="chip">HTML</span>
-                    <span class="chip">CSS</span>
+                    <span class="chip"><i class="devicon-html5-plain"></i> HTML</span>
+                    <span class="chip"><i class="devicon-css3-plain"></i> CSS</span>
                   </p>
                   <p class="project__links">
                     <a class="link" href="https://github.com/Erick2299/TravelDashBoard" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Travel Dashboard (se abre en una pestaña nueva)">Repositorio ↗</a>
@@ -223,7 +262,7 @@
                   </p>
                   <p class="project__tech">
                     <span class="visually-hidden">Tecnologías: </span>
-                    <span class="chip">Python</span>
+                    <span class="chip"><i class="devicon-python-plain"></i> Python</span>
                     <span class="chip">Pygame</span>
                   </p>
                   <p class="project__links">
@@ -243,8 +282,8 @@
                   </p>
                   <p class="project__tech">
                     <span class="visually-hidden">Tecnologías: </span>
-                    <span class="chip">HTML</span>
-                    <span class="chip">CSS</span>
+                    <span class="chip"><i class="devicon-html5-plain"></i> HTML</span>
+                    <span class="chip"><i class="devicon-css3-plain"></i> CSS</span>
                     <span class="chip">Flexbox</span>
                     <span class="chip">CSS Grid</span>
                   </p>
@@ -290,42 +329,42 @@
               <div class="stack__row">
                 <dt>Back-end</dt>
                 <dd>
-                  <span class="chip">Java</span>
-                  <span class="chip">Spring Boot</span>
-                  <span class="chip">PHP</span>
-                  <span class="chip">Python</span>
-                  <span class="chip">C#</span>
+                  <span class="chip"><i class="devicon-java-plain"></i> Java</span>
+                  <span class="chip"><i class="devicon-spring-original"></i> Spring Boot</span>
+                  <span class="chip"><i class="devicon-php-plain"></i> PHP</span>
+                  <span class="chip"><i class="devicon-python-plain"></i> Python</span>
+                  <span class="chip"><i class="devicon-csharp-plain"></i> C#</span>
                 </dd>
               </div>
               <div class="stack__row">
                 <dt>Datos</dt>
                 <dd>
-                  <span class="chip">SQL</span>
-                  <span class="chip">MariaDB</span>
+                  <span class="chip"><i class="devicon-mysql-original"></i> SQL</span>
+                  <span class="chip"><i class="devicon-mariadb-original"></i> MariaDB</span>
                 </dd>
               </div>
               <div class="stack__row">
                 <dt>Móvil</dt>
                 <dd>
-                  <span class="chip">Kotlin</span>
-                  <span class="chip">Jetpack Compose</span>
-                  <span class="chip">Swift</span>
+                  <span class="chip"><i class="devicon-kotlin-plain"></i> Kotlin</span>
+                  <span class="chip"><i class="devicon-jetpackcompose-plain"></i> Jetpack Compose</span>
+                  <span class="chip"><i class="devicon-swift-plain"></i> Swift</span>
                 </dd>
               </div>
               <div class="stack__row">
                 <dt>Web</dt>
                 <dd>
-                  <span class="chip">HTML</span>
-                  <span class="chip">CSS</span>
-                  <span class="chip">JavaScript</span>
+                  <span class="chip"><i class="devicon-html5-plain"></i> HTML</span>
+                  <span class="chip"><i class="devicon-css3-plain"></i> CSS</span>
+                  <span class="chip"><i class="devicon-javascript-plain"></i> JavaScript</span>
                 </dd>
               </div>
               <div class="stack__row">
                 <dt>Herramientas</dt>
                 <dd>
-                  <span class="chip">Bash</span>
-                  <span class="chip">Git</span>
-                  <span class="chip">Docker</span>
+                  <span class="chip"><i class="devicon-bash-plain"></i> Bash</span>
+                  <span class="chip"><i class="devicon-git-plain"></i> Git</span>
+                  <span class="chip"><i class="devicon-docker-plain"></i> Docker</span>
                 </dd>
               </div>
             </dl>
@@ -363,12 +402,14 @@
     </div>
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN POR SECCIONES (ATRÁS / INDICADORES / SIGUIENTE) -->
+  <!-- BARRA DE NAVEGACIÓN POR SECCIONES CON BOTONES REDONDOS DE FLECHA -->
   <div class="pager" role="navigation" aria-label="Navegación entre secciones">
     <div class="wrap pager__inner">
-      <button class="pager__btn" id="btn-prev" type="button" aria-label="Sección anterior">
-        <span class="pager__arrow" aria-hidden="true">←</span>
-        <span class="pager__label">Atrás</span>
+      <button class="pager__circle" id="btn-prev" type="button" aria-label="Sección anterior" title="Anterior">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
       </button>
 
       <div class="pager__status">
@@ -381,19 +422,14 @@
         <span class="pager__counter" id="pager-counter" aria-live="polite">01 / 04 · Inicio</span>
       </div>
 
-      <button class="pager__btn pager__btn--next" id="btn-next" type="button" aria-label="Siguiente sección">
-        <span class="pager__label">Siguiente</span>
-        <span class="pager__arrow" aria-hidden="true">→</span>
+      <button class="pager__circle pager__circle--next" id="btn-next" type="button" aria-label="Siguiente sección" title="Siguiente">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/>
+          <path d="M12 5l7 7-7 7"/>
+        </svg>
       </button>
     </div>
   </div>
-
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p>© <span id="year">2026</span> Erick Leandro Pérez Lucero</p>
-      <p>Hecho a mano con HTML, CSS y JavaScript.</p>
-    </div>
-  </footer>
 
   <script src="script.js" defer></script>
 </body>
